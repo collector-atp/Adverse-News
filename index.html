@@ -1,36 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Adverse News Article </title>
-    <style>
-        /* This ensures the iframe takes up the full space of the container */
-        body, html {
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            height: 100vh; /* Full Viewport Height */
-            overflow: hidden; /* Prevents double scrollbars */
-            background-color: #f4f6f9;
-        }
-        
-        /* The iframe wrapper */
-        .app-container {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112e4e">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://script.googleusercontent.com">
+  <title>Adverse News Monitoring Dashboard | Ananthapuramu District</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #f3f6fa; }
+    iframe { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; }
+    #loading {
+      position: fixed; inset: 0; display: grid; place-content: center; gap: 12px;
+      text-align: center; font: 600 16px/1.5 system-ui, sans-serif; color: #112e4e;
+      background: #f3f6fa; pointer-events: none;
+    }
+    #loading::before {
+      content: ""; margin: auto; width: 26px; height: 26px;
+      border: 3px solid #cedbe8; border-top-color: #173c60; border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(1turn); } }
+    @media (prefers-reduced-motion: reduce) { #loading::before { animation: none; } }
+    #loading a { color: #1958aa; pointer-events: auto; }
+  </style>
 </head>
 <body>
+  <script>
+    const statusBox = document.createElement('div');
+    statusBox.id = 'loading';
+    statusBox.setAttribute('role', 'status');
+    statusBox.textContent = 'Loading district dashboard…';
+    document.body.appendChild(statusBox);
 
-    <iframe 
-        class="app-container" 
-        src="https://script.google.com/macros/s/AKfycbz8B8cjYQLwlJOEzA4z8FdfmU0xpbqLwMB1aBC4MQo2b38zMzpeQg0gULxL0MLJwHaCqA/exec" 
-        allowfullscreen="true" 
-        sandbox="allow-scripts allow-same-origin allow-popups allow-forms">
-    </iframe>
-
+    // Offer a direct route if Google is slow. Never delay the iframe request.
+    setTimeout(() => {
+      if (!statusBox.isConnected) return;
+      const link = document.createElement('a');
+      link.href = document.getElementById('dashboard').src;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      link.textContent = 'Open dashboard in a new tab';
+      statusBox.appendChild(link);
+    }, 8000);
+  </script>
+  <iframe id="dashboard" title="Ananthapuramu District Adverse News Monitoring Dashboard"
+    src="https://script.google.com/macros/s/AKfycbz8B8cjYQLwlJOEzA4z8FdfmU0xpbqLwMB1aBC4MQo2b38zMzpeQg0gULxL0MLJwHaCqA/exec"
+    loading="eager" allowfullscreen
+    sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads"
+    onload="document.getElementById('loading')?.remove()"></iframe>
 </body>
 </html>
